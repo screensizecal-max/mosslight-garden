@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Mosslight Garden — a four-season gardening game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">🌱</span><div><h1>Mosslight Garden</h1><p class="sub">Plant · Water · Harvest — four seasons, one garden</p></div></div>
+  <div class="hud">
+    <span id="coins" class="pill">🪙 60</span>
+    <span id="dayLabel" class="pill">Day 1 / 28</span>
+    <span id="seasonLabel" class="pill">Spring · Day 1 of 7</span>
+    <span id="weatherLabel" class="pill">☀ Sunny</span>
+    <span id="phaseLabel" class="pill">🌅 Morning</span>
+  </div>
+  <div class="actions">
+    <button id="endDay" class="primary">End Day ⏭</button>
+    <button id="sellBtn">Sell basket 🧺</button>
+    <button id="soundBtn">🔊 Sound on</button>
+    <button id="helpBtn">How to play ?</button>
+    <button id="newBtn">New garden</button>
+  </div>
+</header>
+
+<div class="goal"><div id="goalFill"></div><span id="goalText">Goal: 60 / 500 coins by Day 28</span></div>
+<p id="harvestStat" class="stat">Harvested: 0 · Earned: 0 coins</p>
+
+<main class="layout">
+  <section class="garden-wrap">
+    <canvas id="garden" width="760" height="540"></canvas>
+    <p class="hint">Click a bed with the tool in hand · Keys 1–5 tools · Space ends the day · M sound · H help</p>
+    <div id="calendar" class="calendar"></div>
+  </section>
+  <aside class="side">
+    <section class="panel"><h2>🛠 Tools — watering can in hand</h2><div id="toolList" class="tools"></div>
+      <p class="note">Pick the Water tool (2) and click a bed — the can follows your mouse.</p></section>
+    <section class="panel"><h2>🌱 Seed shop — click once to pick, again to buy</h2><div id="shopList" class="shop"></div>
+      <p class="note" id="fertNote">Compost: 6 coins per plot (tool 3)</p></section>
+    <section class="panel inv"><div><h2>🎒 Seeds</h2><ul id="seedInv"></ul></div><div><h2>🧺 Harvest</h2><ul id="basketInv"></ul></div></section>
+    <section class="panel"><h2>📦 Market orders</h2><ul id="ordersList" class="orders"></ul></section>
+    <section class="panel"><h2>📖 Garden log</h2><ul id="logList" class="log"></ul></section>
+  </aside>
+</main>
+
+<div id="helpPanel" class="help">
+  <h2>How to play Mosslight Garden</h2>
+  <ol>
+    <li><b>Plant (1):</b> pick a seed in the shop, then click an empty bed. In-season seeds cost half as much and grow twice as fast.</li>
+    <li><b>Water (2):</b> crops only grow on days their soil is wet. Rain waters every bed for free.</li>
+    <li><b>Compost (3):</b> feed a crop once for +1 growth and +1 yield (6 coins).</li>
+    <li><b>Harvest (4):</b> click a RIPE crop, then <b>Sell basket</b> — or fill a market order for a bonus.</li>
+    <li><b>End Day (Space):</b> crops grow overnight, the weather rolls, and the season turns every 7 days. Dry beds stall; two dry days wilt a crop.</li>
+    <li><b>Goal:</b> reach 500 coins by Day 28 to earn the Golden Spade. Watch out for aphids — they nibble a crop overnight.</li>
+  </ol>
+  <p>Eight crops across four seasons: Lettuce, Carrot and Strawberry love spring; Tomato, Corn and Sunflower love summer; Pumpkin rules autumn; Turnip alone shrugs at winter frost.</p>
+  <button id="helpClose">Got it</button>
+</div>
+<div id="toast"></div>
+<script type="module" src="src/main.js"></script>
+<script>document.getElementById('helpClose')?.addEventListener('click',()=>document.getElementById('helpPanel').classList.remove('open'));</script>
+</body>
+</html>
